@@ -21,6 +21,7 @@
       <div class="hud-stat stage"><span id="hudStage">Стол 1 / 6</span></div>
     </div>
     <div class="hud-actions">
+      <button id="hudRunInfo" class="icon-btn mobile-only" title="Мой забег" aria-label="Мой забег">▤</button>
       <button id="hudMenu" class="icon-btn" title="Меню" aria-label="Меню">☰</button>
       <button id="hudRules" class="icon-btn" title="Правила" aria-label="Правила">?</button>
       <button id="hudMute" class="icon-btn" title="Звук" aria-label="Звук">♪</button>
@@ -87,7 +88,7 @@
       </div>
 
       <footer class="menu-footer">
-        <span>v1.2 · карточный рогалик</span>
+        <span>v1.3-dev · карточный рогалик</span>
         <span>Ходите первым. Бейте козырем. Не оставайтесь дураком.</span>
       </footer>
     </div>
@@ -130,7 +131,7 @@
       <aside class="side right-side">
         <section class="panel log-panel">
           <div class="panel-kicker">Хроника стола</div>
-          <div id="logList" class="log-list" role="log" aria-label="Хроника стола"></div>
+          <div id="logList" class="log-list" aria-label="Хроника стола"></div>
           <div id="logLive" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
       </aside>
@@ -226,6 +227,22 @@
   <div id="bitoStamp" class="bito-stamp" aria-hidden="true"><span>БИТО!</span><small>чистая серия</small></div>
 </div>
 <div class="crt-overlay" aria-hidden="true"></div>
-<script src="game.js"></script>
+<script src="js/00-core.js"></script>
+<script src="js/10-persistence.js"></script>
+<script src="js/20-rules.js"></script>
+<script src="js/25-bito-audio.js"></script>
+<script src="js/30-screens.js"></script>
+<script src="js/31-run.js"></script>
+<script src="js/40-render.js"></script>
+<script src="js/45-action-rules.js"></script>
+<script src="js/50-actions.js"></script>
+<script src="js/55-ai.js"></script>
+<script src="js/60-resolution.js"></script>
+<script src="js/70-interludes.js"></script>
+<script src="js/75-shop.js"></script>
+<script src="js/80-modals.js"></script>
+<script src="js/85-events.js"></script>
+<script src="js/90-meta.js"></script>
+<script src="js/99-main.js"></script>
 </body>
 </html>
