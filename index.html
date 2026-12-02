@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>БИТО — рогалик в дурака</title>
+<meta name="description" content="Карточный рогалик в дурака: шесть столов, три босса, серия БИТО, напёрстки, очко, артефакты и лавка. Вдохновлено Balatro.">
+<meta name="theme-color" content="#080b10">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23080b10'/%3E%3Cpath fill='%23ffcb3d' d='M3 1h2v1H3zM2 2h4v1H2zM1 3h6v1H1zM0 4h8v1H0zM0 5h8v1H0zM2 6h4v1H2zM3 7h2v1H3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="globalHud" class="topbar hidden">
+    <div class="brand-small"><span class="brand-mark">♠</span> БИТО <span class="brand-sub">рогалик в дурака</span></div>
+    <div class="hud-stats">
+      <div class="hud-stat hp" title="Здоровье"><span class="hud-ico">♥</span><span id="hudHp">30 / 30</span></div>
+      <div class="hud-stat coins" title="Монеты"><span class="hud-ico">◉</span><span id="hudCoins">6</span></div>
+      <div class="hud-stat stage"><span id="hudStage">Стол 1 / 6</span></div>
+    </div>
+    <div class="hud-actions">
+      <button id="hudMenu" class="icon-btn" title="Меню" aria-label="Меню">☰</button>
+      <button id="hudRules" class="icon-btn" title="Правила" aria-label="Правила">?</button>
+      <button id="hudMute" class="icon-btn" title="Звук" aria-label="Звук">♪</button>
+      <button id="hudRestart" class="icon-btn" title="Начать заново" aria-label="Начать заново">⟲</button>
+    </div>
+  </header>
+
+  <section id="screen-start" class="screen active">
+    <div class="menu-shell">
+      <header class="menu-top">
+        <div class="menu-brand"><span class="brand-mark">♠</span> БИТО <span class="menu-brand-sub">рогалик в дурака</span></div>
+        <button id="menuSoundBtn" class="icon-btn" title="Звук" aria-label="Звук">♪</button>
+      </header>
+
+      <div class="menu-grid">
+        <div class="menu-main">
+          <div class="logo-mark" aria-hidden="true"><span class="px-suit ps-spade"></span><span class="px-suit ps-heart"></span><span class="px-suit ps-diamond"></span><span class="px-suit ps-club"></span></div>
+          <h1>БИТО</h1>
+          <div class="tagline">рогалик в дурака</div>
+          <p class="start-lead">Шесть столов. Три босса. Пять фишек БИТО.<br>Оставь их в&nbsp;дураках — или стань им сам.</p>
+
+          <div class="menu-insert"><i></i> 1 игрок · <b>6 столов</b> · 3 босса · 1 жизнь</div>
+          <div class="menu-hooks" aria-label="Особенности игры">
+            <span><b>БИТО</b> серия</span>
+            <span><b>♠</b> напёрстки</span>
+            <span><b>21</b> очко</span>
+          </div>
+          <div class="menu-actions">
+            <button class="btn btn-primary btn-lg menu-primary" id="continueBtn" hidden>
+              <span>Продолжить забег</span>
+              <small id="continueMeta"></small>
+            </button>
+            <button class="btn btn-primary btn-lg menu-primary" id="startBtn">Новый забег</button>
+            <div class="menu-secondary">
+              <button class="btn btn-ghost menu-wide" id="developmentBtn">Развитие</button>
+              <button class="btn btn-ghost" id="rulesBtnStart">Как играть</button>
+              <button class="btn btn-ghost" id="settingsBtn">Настройки</button>
+              <button class="btn btn-ghost" id="recordsBtn">Рекорды</button>
+              <button class="btn btn-ghost" id="aboutBtn">Об игре</button>
+            </div>
+          </div>
+          <div class="menu-save-info" id="menuSaveInfo"></div>
+        </div>
+
+        <aside class="menu-side">
+          <div class="menu-table">
+            <div class="menu-table-head"><span>Стол ждёт</span><span class="menu-suits" aria-hidden="true"><span class="px-suit ps-spade"></span><span class="px-suit ps-heart"></span><span class="px-suit ps-diamond"></span><span class="px-suit ps-club"></span></span></div>
+            <div class="menu-felt" aria-hidden="true">
+              <div class="menu-card red suit-1" style="--r:-17deg;--x:-104px;--y:30px"><span>6</span><b>♥</b></div>
+              <div class="menu-card suit-3" style="--r:-8deg;--x:-52px;--y:8px"><span>К</span><b>♣</b></div>
+              <div class="menu-card red suit-2" style="--r:0deg;--x:0;--y:0"><span>А</span><b>♦</b></div>
+              <div class="menu-card suit-0" style="--r:8deg;--x:52px;--y:8px"><span>Д</span><b>♠</b></div>
+              <div class="menu-card red suit-1" style="--r:17deg;--x:104px;--y:30px"><span>10</span><b>♥</b></div>
+              <div class="menu-pot"><span>В КОЛОДЕ</span><b>36</b><small>карт</small></div>
+            </div>
+            <div class="menu-table-foot">
+              <div><b>6</b><span>столов</span></div>
+              <div><b>3</b><span>босса</span></div>
+              <div><b>15</b><span>артефактов</span></div>
+            </div>
+          </div>
+          <div class="menu-records" id="menuRecords"></div>
+        </aside>
+      </div>
+
+      <footer class="menu-footer">
+        <span>v1.2 · карточный рогалик</span>
+        <span>Ходите первым. Бейте козырем. Не оставайтесь дураком.</span>
+      </footer>
+    </div>
+  </section>
+
+  <section id="screen-match" class="screen">
+    <div class="match-layout">
+      <aside class="side left-side">
+        <section class="panel run-panel">
+          <div class="panel-kicker">Забег</div>
+          <div id="stagePath" class="stage-path"></div>
+        </section>
+        <section class="panel artifacts-panel">
+          <div class="panel-kicker">Артефакты <span id="artifactCount" class="muted">0 / 6</span></div>
+          <div id="artifactsList" class="artifacts-list"></div>
+        </section>
+      </aside>
+
+      <main class="table-column">
+        <div id="opponentPanel" class="opponent-panel"></div>
+
+        <div class="table-felt">
+          <div class="felt-top">
+            <div id="deckWidget" class="deck-widget"></div>
+            <div id="trumpWidget" class="trump-widget"></div>
+            <div class="felt-label">СТОЛ</div>
+          </div>
+          <div id="battlefield" class="battlefield"></div>
+          <div id="tableFooter" class="table-footer"></div>
+        </div>
+
+        <div id="actionBar" class="action-bar"></div>
+
+        <div class="hand-area">
+          <div id="handHeader" class="hand-header"></div>
+          <div id="playerHand" class="hand"></div>
+        </div>
+      </main>
+
+      <aside class="side right-side">
+        <section class="panel log-panel">
+          <div class="panel-kicker">Хроника стола</div>
+          <div id="logList" class="log-list" role="log" aria-label="Хроника стола"></div>
+          <div id="logLive" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <section id="screen-shop" class="screen">
+    <main class="shop-wrap">
+      <div class="shop-head">
+        <div>
+          <div class="eyebrow">Между столами</div>
+          <h2>Лавка Шулера</h2>
+          <p id="shopSubtitle" class="shop-subtitle"></p>
+        </div>
+        <div class="shop-balance"><span>◉</span><b id="shopCoins">0</b></div>
+      </div>
+
+      <section class="shop-section">
+        <div class="section-head"><h3>Артефакты</h3><span>Максимум 6</span></div>
+        <div id="shopArtifacts" class="shop-grid"></div>
+      </section>
+
+      <section class="shop-section">
+        <div class="section-head"><h3>Услуги</h3><span>Действуют до конца забега</span></div>
+        <div id="shopServices" class="shop-grid"></div>
+      </section>
+
+      <section class="shop-section">
+        <div class="section-head"><h3>Ваш инвентарь</h3><span>Артефакт можно продать за 2 ◉</span></div>
+        <div id="shopInventory" class="inventory-list"></div>
+      </section>
+
+      <div class="shop-footer">
+        <div class="shop-next" id="shopNext"></div>
+        <div class="shop-actions">
+          <button id="rerollBtn" class="btn btn-ghost">Реролл · 2 ◉</button>
+          <button id="nextStageBtn" class="btn btn-primary">К следующему столу →</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <section id="screen-interlude" class="screen">
+    <main class="interlude-wrap">
+      <header class="interlude-head">
+        <div>
+          <div class="eyebrow">Передышка между столами</div>
+          <h2 id="interludeTitle">Напёрстки</h2>
+          <p id="interludeSubtitle" class="interlude-subtitle"></p>
+        </div>
+        <div class="interlude-bank">
+          <div><span>◉</span><b id="interludeCoins">0</b></div>
+          <div><span>БИТО</span><b id="interludeBito">0 / 5</b></div>
+        </div>
+      </header>
+      <div id="interludeTable" class="interlude-table">
+        <div id="interludeStage" class="interlude-stage"></div>
+        <div id="interludeActions" class="interlude-actions"></div>
+      </div>
+      <footer class="interlude-foot">
+        <div id="interludeNote" class="interlude-note"></div>
+        <div class="interlude-foot-actions">
+          <button id="interludeSkip" class="btn btn-ghost">Пропустить</button>
+          <button id="interludeNext" class="btn btn-primary" hidden>В лавку →</button>
+        </div>
+      </footer>
+    </main>
+  </section>
+
+  <section id="screen-end" class="screen">
+    <div class="end-wrap">
+      <div id="endConfetti" class="confetti" aria-hidden="true"></div>
+      <div class="end-card">
+        <div id="endIcon" class="end-icon">♠</div>
+        <div id="endKicker" class="eyebrow"></div>
+        <h1 id="endTitle"></h1>
+        <p id="endText" class="end-text"></p>
+        <div id="endStats" class="end-stats"></div>
+        <div class="end-actions">
+          <button id="newRunBtn" class="btn btn-primary">Новый забег</button>
+          <button id="endMenuBtn" class="btn btn-ghost">В меню</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="modal-root" class="modal-root hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box" id="modalBox" role="dialog" aria-modal="true" tabindex="-1"></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="floaters" class="floaters" aria-hidden="true"></div>
+  <div id="bitoStamp" class="bito-stamp" aria-hidden="true"><span>БИТО!</span><small>чистая серия</small></div>
+</div>
+<div class="crt-overlay" aria-hidden="true"></div>
+<script src="game.js"></script>
+</body>
+</html>
